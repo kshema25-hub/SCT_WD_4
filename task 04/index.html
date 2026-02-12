@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Todo App - Manage Tasks with Email Notifications</title>
+    <meta
+      name="description"
+      content="Efficiently manage your tasks with our smart todo app. Get email notifications for upcoming tasks, track progress, and stay organized with user dashboards."
+    />
+    <meta
+      name="keywords"
+      content="todo app, task manager, productivity, email notifications, task tracking, dashboard"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- EmailJS CDN -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  </head>
+  <body>
+    <div id="authContainer" class="container">
+      <h1>🚀 Smart Todo App</h1>
+      <div id="loginForm">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" />
+        <input type="password" id="loginPassword" placeholder="Password" />
+        <button onclick="login()">Login</button>
+        <p>
+          <a href="#" onclick="showSignup()" rel="noopener noreferrer">Don't have an account? Sign up</a>
+        </p>
+      </div>
+      <div id="signupForm" style="display: none">
+        <h2>Sign Up</h2>
+        <input type="email" id="signupEmail" placeholder="Email" />
+        <input type="password" id="signupPassword" placeholder="Password" />
+        <button onclick="signup()">Sign Up</button>
+        <p>
+          <a href="#" onclick="showLogin()">Already have an account? Login</a>
+        </p>
+      </div>
+    </div>
+
+    <div id="dashboardContainer" class="container" style="display: none">
+      <h1>📊 Your Dashboard</h1>
+      <div class="stats">
+        <div class="stat">Total Tasks: <span id="totalTasks">0</span></div>
+        <div class="stat">Completed: <span id="completedTasks">0</span></div>
+        <div class="stat">Pending: <span id="pendingTasks">0</span></div>
+        <div class="stat">Due Soon: <span id="dueSoonTasks">0</span></div>
+      </div>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+
+      <h2>Add New Task</h2>
+      <div class="input-section">
+        <input type="text" id="taskInput" placeholder="Enter task..." />
+        <input type="datetime-local" id="taskDate" />
+
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <button onclick="addTask()">Add</button>
+      </div>
+
+      <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
